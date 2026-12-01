@@ -50,6 +50,7 @@ namespace WebDogApp.Controllers
                 Age = item.Age,
                 BreedName = item.Breed.Name,
                 Picture = item.Picture,
+                Description = item.Description,
             };
             return View(dog);
         }
@@ -74,7 +75,7 @@ namespace WebDogApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                var createId = _dogService.Create(dog.Name, dog.Age, dog.BreedId, dog.Picture);
+                var createId = _dogService.Create(dog.Name, dog.Age, dog.BreedId, dog.Picture, dog.Description);
                 if (createId)
                 {
                    return RedirectToAction(nameof(Index));
@@ -98,6 +99,7 @@ namespace WebDogApp.Controllers
                 Age = item.Age,
                 BreedId = item.BreedId,
                 Picture = item.Picture,
+                Description = item.Description,
             };
             dog.Breeds = _breedService.GetBreeds()
                 .Select(c => new BreedPairViewModel()
@@ -116,7 +118,7 @@ namespace WebDogApp.Controllers
             if (ModelState.IsValid)
             {
                 var updated = _dogService.UpdateDog(id, bindingModel.Name, bindingModel.Age,
-                    bindingModel.BreedId, bindingModel.Picture);
+                    bindingModel.BreedId, bindingModel.Picture, bindingModel.Description);
                 if (updated)
                 {
                     return this.RedirectToAction("Index");
@@ -140,6 +142,7 @@ namespace WebDogApp.Controllers
                 Age = item.Age,
                 BreedName = item.Breed.Name,
                 Picture = item.Picture,
+                Description = item.Description
             };
             return View(dog);
         }

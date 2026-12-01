@@ -19,5 +19,7 @@ namespace WebDogApp.Models.Dog
         public virtual List<BreedPairViewModel> Breeds { get; set; } = new List<BreedPairViewModel>();
         [Display(Name = "Dog Picture")]
         public string Picture { get; set; } = null!;
+        [Display(Name = "Description")]
+        public string Description { get; set; } = null!;
     }
 }
